@@ -8,11 +8,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1778872310,
-        "narHash": "sha256-3wf+m7/yHDu/nMrAn23IDURxWkUKUdNodn4nxATurns=",
+        "lastModified": 1789450970,
+        "narHash": "sha256-HjVMHXJrAhRJSRt94SUP6TMhmw+hwvL1rjwiUJvr6Hg=",
         "owner": "theepicviolin",
         "repo": "blueprint",
-        "rev": "64f5e8ea9749c35e6b1f70aacc06d1526fe3d136",
+        "rev": "8a43b6eb53e835af6b51522d05c2774f44ba85bd",
         "type": "github"
       },
       "original": {
@@ -23,16 +23,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1778737229,
-        "narHash": "sha256-6xWoytx8jFW4PF1GjRm/i/53trbpKGfz6zjzQGBr4cI=",
+        "lastModified": 1789749394,
+        "narHash": "sha256-cFTsMQz8Hzn8MT49oaeLSHg62tE86NykugCWkeM2ypk=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d7a713c0b7e47c908258e71cba7a2d77cc8d71d5",
+        "rev": "cf9d2fb3e50fa1cd5114c47505ea9177f7ff5f49",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
-        "ref": "nixos-25.11",
+        "ref": "nixos-26.05",
         "repo": "nixpkgs",
         "type": "github"
       }

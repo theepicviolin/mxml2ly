@@ -348,23 +348,31 @@ class Instrument:
                                 match direction_type_child.tag:
                                     case "dynamics":
                                         for dynamic in direction_type_child:
-                                            assert dynamic.tag in [
-                                                "pp",
-                                                "p",
-                                                "mp",
-                                                "mf",
-                                                "f",
-                                                "ff",
-                                                "fp",
-                                                "sf",
-                                                "sfz",
-                                            ]
-                                            this_buffer = "\\" + dynamic.tag
+                                            if dynamic.tag == "other-dynamics":
+                                                this_buffer += (
+                                                    "-\\markup { \\italic "
+                                                    + dynamic.text
+                                                    + " }"
+                                                )
+                                            else:
+                                                assert dynamic.tag in [
+                                                    "pp",
+                                                    "p",
+                                                    "mp",
+                                                    "mf",
+                                                    "f",
+                                                    "ff",
+                                                    "fp",
+                                                    "sf",
+                                                    "sfz",
+                                                ]
+                                                this_buffer += "\\" + dynamic.tag
                                     case "wedge":
                                         wedge_dict = {
                                             "crescendo": "\\<",
                                             "diminuendo": "\\>",
                                             "stop": "\\!",
+                                            "continue": "",
                                         }
                                         this_buffer = wedge_dict[
                                             direction_type_child.get("type")
@@ -412,6 +420,8 @@ class Instrument:
                                         measure_strs.append(
                                             f"\\ottava #{shift_amount} "
                                         )
+                                    case "rehearsal":
+                                        measure_strs.append("\\mark\\default")
                                     case _:
                                         raise ImportError(
                                             "Unrecognized direction type: "
@@ -425,14 +435,16 @@ class Instrument:
                             "heavy-light": '".|"',
                         }
                         end_extended_rest_after = True
-                        if (
-                            measure_child.find("bar-style") is None
-                            and measure_child.find("ending") is not None
-                        ):
+                        if measure_child.find("ending") is not None:
                             warnings.warn(
                                 "Unimplemented alternate endings found in mm. "
                                 + measure_num
                             )
+                        if measure_child.get("location") == "left":
+                            warnings.warn(
+                                f"Ignoring left barline in measure {measure_num}"
+                            )
+                            break
                         bar_style = bars[measure_child.find("bar-style").text]
                         if measure_child.find("repeat") is not None:
                             repeat = measure_child.find("repeat").get("direction")
@@ -481,9 +493,13 @@ class Instrument:
                     case "print":
                         # used for line breaks and page breaks
                         pass
+                    case "sound":
+                        warnings.warn(
+                            f"Ignoring sound measure child in measure {measure_num}"
+                        )
                     case _:
                         raise ImportError(
-                            "Unrecognized measure child: " + measure_child.tag
+                            f"Unrecognized measure child in measure {measure_num}: {measure_child.tag}"
                         )
 
             if remaining_backup_duration > 0:

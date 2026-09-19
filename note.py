@@ -78,6 +78,8 @@ class Note:
         self.end_cue = ""
         self.should_end_cue = False
         self.glissando = ""
+        self.fermata = ""
+        self.tremolo = ""
 
         divisions, measure_duration = time_info
         written_duration = 0
@@ -216,10 +218,12 @@ class Note:
             + note
             + self.duration
             + self.dot
+            + self.tremolo
             + self.articulations
             + str(self.expression)
             + self.trill
             + self.glissando
+            + self.fermata
             + self.slur
             + self.tie
             + self.end_tuplet
@@ -236,7 +240,6 @@ class Note:
                         self.start_tuplet = f"\\tuplet {num}/{den} {{"
                     elif tuplet_type == "stop":
                         self.end_tuplet = "}"
-                    pass
                 case "articulations" | "technical":
                     for articulation in notation_child:
                         articulation_type = articulation.tag
@@ -277,6 +280,16 @@ class Note:
                                     )
                             case "inverted-mordent":
                                 self.trill = "\\prall"
+                            case "tremolo":
+                                if ornament.get("type") == "single":
+                                    tremolo_duration = max(4, int(self.duration)) * (
+                                        2 ** int(ornament.text)
+                                    )
+                                    self.tremolo = f":{tremolo_duration}"
+                                else:
+                                    raise ImportError(
+                                        "Unimplemented multiple-note tremolo"
+                                    )
                             case _:
                                 raise ImportError(
                                     "Unrecognized ornament: " + ornament.tag
@@ -284,6 +297,8 @@ class Note:
                 case "slide":
                     if notation_child.get("type") == "start":
                         self.glissando = "\\glissando"
+                case "fermata":
+                    self.fermata = "\\fermata"
                 case _:
                     raise ImportError(
                         "Unrecognized notation child: " + notation_child.tag
@@ -306,4 +321,6 @@ class Note:
             and self.trill == other.trill
             and self.cue == other.cue
             and self.glissando == other.glissando
+            and self.fermata == other.fermata
+            and self.tremolo == other.tremolo
         )
