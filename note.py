@@ -280,6 +280,8 @@ class Note:
                                     )
                             case "inverted-mordent":
                                 self.trill = "\\prall"
+                            case "mordent":
+                                self.trill = "\\mordent"
                             case "tremolo":
                                 if ornament.get("type") == "single":
                                     tremolo_duration = max(4, int(self.duration)) * (
