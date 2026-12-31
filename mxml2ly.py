@@ -24,6 +24,7 @@ def parse(args, config_info):
         title = work.find('work-title').text
     if title is None:
         title = os.path.splitext(os.path.basename(filename))[0]
+    title = title.replace('\\', '\\\\').replace('"', '\\"')
     composer = root.find('identification').find('creator')
     if composer is None:
         composer = 'Composer Unknown'
